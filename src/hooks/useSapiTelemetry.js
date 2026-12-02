@@ -29,6 +29,7 @@ export function useSapiTelemetry() {
   const debounceRef = useRef(null);
   const draggingRef = useRef(false);
   const prevStateRef = useRef(null);
+  const logSeqRef = useRef(0);
   draggingRef.current = isDragging;
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export function useSapiTelemetry() {
         const newEntries = [];
         if (prev && prev.alarm !== next.alarm) {
           newEntries.push({
-            id: `${stamp}-alarm-${next.alarm}`,
+            id: ++logSeqRef.current,
             at: stamp,
             event: next.alarm ? "Alarm Aktif" : "Alarm Kembali Aman",
             detail: next.alarm ? "API terdeteksi / LED aktif" : "Status standby",
@@ -77,7 +78,7 @@ export function useSapiTelemetry() {
         }
         if (prev && prev.threshold !== next.threshold) {
           newEntries.push({
-            id: `${stamp}-thr-${next.threshold}`,
+            id: ++logSeqRef.current,
             at: stamp,
             event: "Threshold Diperbarui",
             detail: `${invertAdc(prev.threshold)} → ${nextDisplayThreshold} ADC`,
@@ -89,7 +90,7 @@ export function useSapiTelemetry() {
           (!prev || prev.value !== next.value || prev.updatedAt !== next.updatedAt)
         ) {
           newEntries.push({
-            id: `${stamp}-val-${next.value}`,
+            id: ++logSeqRef.current,
             at: stamp,
             event: "Pembacaan Sensor",
             detail: `${nextDisplayValue} ADC (batas ${nextDisplayThreshold})`,
