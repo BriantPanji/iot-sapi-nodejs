@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #1d4ed8;
+  --alarm: #dc2626;
+  --safe: #15803d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Crisp light-mode range input for threshold control */
+.sapi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+.sapi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.sapi-slider::-webkit-slider-thumb:hover {
+  background: #eff6ff;
+}
+
+.sapi-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+}
+
+.sapi-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes sapi-fire-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    box-shadow:
+      inset 0 0 72px 10px rgba(220, 38, 38, 0.28),
+      inset 0 0 28px 3px rgba(249, 115, 22, 0.38);
+  }
+  50% {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 110px 18px rgba(220, 38, 38, 0.4),
+      inset 0 0 42px 6px rgba(249, 115, 22, 0.52);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes sapi-fire-wave {
+  0%,
+  100% {
+    transform: translateY(4px) scaleY(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-6px) scaleY(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes sapi-flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(1.07) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+.sapi-fire-edge {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 16% at 50% 100%, rgba(234, 88, 12, 0.32), transparent 72%),
+    radial-gradient(ellipse 90% 12% at 50% 0%, rgba(220, 38, 38, 0.22), transparent 72%),
+    radial-gradient(ellipse 14% 85% at 0% 50%, rgba(234, 88, 12, 0.24), transparent 72%),
+    radial-gradient(ellipse 14% 85% at 100% 50%, rgba(234, 88, 12, 0.24), transparent 72%);
+  animation: sapi-fire-breathe 1.6s ease-in-out infinite;
+}
+
+.sapi-fire-edge::before,
+.sapi-fire-edge::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  filter: blur(12px);
+}
+
+.sapi-fire-edge::before {
+  background:
+    radial-gradient(ellipse 22% 14% at 15% 100%, rgba(249, 115, 22, 0.55), transparent 70%),
+    radial-gradient(ellipse 26% 16% at 50% 100%, rgba(220, 38, 38, 0.5), transparent 72%),
+    radial-gradient(ellipse 22% 14% at 85% 100%, rgba(249, 115, 22, 0.55), transparent 70%),
+    radial-gradient(ellipse 10% 24% at 0% 75%, rgba(234, 88, 12, 0.45), transparent 70%),
+    radial-gradient(ellipse 10% 24% at 100% 75%, rgba(234, 88, 12, 0.45), transparent 70%);
+  animation: sapi-fire-wave 1.1s ease-in-out infinite;
+}
+
+.sapi-fire-edge::after {
+  background:
+    radial-gradient(ellipse 18% 12% at 32% 100%, rgba(251, 146, 60, 0.55), transparent 68%),
+    radial-gradient(ellipse 18% 12% at 68% 100%, rgba(251, 146, 60, 0.55), transparent 68%),
+    radial-gradient(ellipse 10% 22% at 0% 28%, rgba(220, 38, 38, 0.35), transparent 70%),
+    radial-gradient(ellipse 10% 22% at 100% 28%, rgba(220, 38, 38, 0.35), transparent 70%),
+    radial-gradient(ellipse 30% 10% at 50% 0%, rgba(234, 88, 12, 0.32), transparent 70%);
+  animation: sapi-fire-wave 1.45s ease-in-out infinite reverse;
+}
+
+.sapi-flame-flicker {
+  transform-origin: bottom center;
+  animation: sapi-flame-flicker 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sapi-fire-edge,
+  .sapi-fire-edge::before,
+  .sapi-fire-edge::after,
+  .sapi-flame-flicker {
+    animation: none;
+  }
 }
